@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crowd Density Classifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <h1>Crowd Density Classifier</h1>
+            </div>
+            <p class="subtitle">ShanghaiTech Dataset &bull; FFT + ML Pipeline</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Left Column: Upload -->
+            <div class="upload-section glass-panel">
+                <h2>Analyze Image</h2>
+                <div id="drop-zone" class="drop-zone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <div class="drop-content">
+                        <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <h3>Drag & Drop</h3>
+                        <p>or click to browse your files</p>
+                    </div>
+                    <img id="preview-image" class="preview-image hidden" alt="Preview">
+                </div>
+                <div class="actions">
+                    <button id="predict-btn" class="primary-btn" disabled>
+                        <span>Predict Density</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                    <button id="clear-btn" class="secondary-btn" disabled>Clear</button>
+                </div>
+            </div>
+
+            <!-- Right Column: Results (Hidden by default) -->
+            <div id="results-section" class="results-section glass-panel hidden">
+                <div class="prediction-banner">
+                    <h2>Prediction</h2>
+                    <div id="prediction-badge" class="badge">--</div>
+                </div>
+
+                <div class="features-section">
+                    <h3>Extracted Features</h3>
+                    <div id="feature-bars" class="feature-bars">
+                        <!-- Bars injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Row: Preprocessing Steps (Hidden by default) -->
+        <section id="preprocessing-section" class="preprocessing-section glass-panel hidden">
+            <h2>Preprocessing Pipeline</h2>
+            <div class="gallery" id="steps-gallery">
+                <!-- Step cards injected by JS -->
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
